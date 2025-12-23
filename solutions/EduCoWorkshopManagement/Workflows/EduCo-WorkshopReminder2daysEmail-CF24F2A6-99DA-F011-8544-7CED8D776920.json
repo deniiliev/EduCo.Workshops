@@ -1,0 +1,232 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "educo_sharedcommondataserviceforapps_f9b5f"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_sendmail": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "educo_sharedsendmail_519dc"
+        },
+        "api": {
+          "name": "shared_sendmail"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "startTime": "2025-12-16T09:00:00Z"
+          },
+          "evaluatedRecurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "startTime": "2025-12-16T09:00:00Z"
+          },
+          "metadata": {
+            "operationMetadataId": "7913567a-ce48-497b-98df-e2efe9f119a0"
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "varStartDate": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "87aa7492-9d67-4632-acba-9d92f03153d6"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varStartDate",
+                "type": "string",
+                "value": "@{formatDateTime(addDays(utcNow(),2),'yyyy-MM-dd')}\n"
+              }
+            ]
+          }
+        },
+        "List_Workshops": {
+          "runAfter": {
+            "varStartDate": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c509e6ee-f18b-421d-b47e-52825f37d04b"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "educo_workshops",
+              "$select": "educo_name,educo_workshopdate,educo_workshopid",
+              "fetchXml": "<fetch>\n  <entity name=\"educo_workshop\">\n    <attribute name=\"educo_name\" />\n    <attribute name=\"educo_workshopdate\" />\n    <attribute name=\"educo_workshopid\" />\n    <filter>\n      <condition attribute=\"educo_workshopdate\"\n                 operator=\"on\"\n                 value=\"@{variables('varStartDate')}\" />\n    </filter>\n  </entity>\n</fetch>\n"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Apply_to_each": {
+          "foreach": "@outputs('List_Workshops')?['body/value']",
+          "actions": {
+            "List_Workshop_Registrations": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "29700f5b-78b1-41a9-9d1d-1bf900d2900d"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "educo_workshopregistrations",
+                  "$filter": "_educo_workshopid_value eq @{items('Apply_to_each')?['educo_workshopid']}"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Apply_to_each_2": {
+              "foreach": "@outputs('List_Workshop_Registrations')?['body/value']",
+              "actions": {
+                "Get_a_row_by_ID_Contact": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "5f048eaa-c586-48da-9a26-d2df0718cbad"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "GetItem",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "contacts",
+                      "recordId": "@items('Apply_to_each_2')?['_educo_contactid_value']"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Condition": {
+                  "actions": {
+                    "Perform_a_bound_action": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "39bcc1eb-049f-4e61-8051-299db16d2759"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "PerformBoundAction",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "workflows",
+                          "actionName": "Microsoft.Dynamics.CRM.ExecuteWorkflow",
+                          "recordId": "125848e6-99da-f011-8544-7ced8d776920",
+                          "item/EntityId": "@items('Apply_to_each_2')?['educo_workshopregistrationid']"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Send_an_email_notification_(V3)": {
+                      "runAfter": {
+                        "Perform_a_bound_action": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "098607e9-0cce-4127-9147-85aeb456c21d"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_sendmail",
+                          "operationId": "SendEmailV3",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sendmail"
+                        },
+                        "parameters": {
+                          "request/to": "@{outputs('Get_a_row_by_ID_Contact')?['body/emailaddress1']};",
+                          "request/subject": "Reminder for Workshop",
+                          "request/text": "<p>&lt;p&gt;Hello,&lt;/p&gt;<br>\n&lt;p&gt;This is a reminder that you are registered for:&lt;/p&gt;<br>\n&lt;ul&gt;<br>\n &nbsp;&lt;li&gt;&lt;b&gt;Workshop:&lt;/b&gt; @{items('Apply_to_each')?['educo_name']}&lt;/li&gt;<br>\n &nbsp;&lt;li&gt;&lt;b&gt;Date:&lt;/b&gt; @{items('Apply_to_each')?['educo_workshopdate']}&lt;/li&gt;<br>\n&lt;/ul&gt;<br>\n&lt;p&gt;Regards,&lt;br/&gt;EcoDu&lt;/p&gt;<br>\n</p>"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "Get_a_row_by_ID_Contact": [
+                      "Succeeded"
+                    ]
+                  },
+                  "expression": {
+                    "not": {
+                      "equals": [
+                        "@outputs('Get_a_row_by_ID_Contact')?['body/emailaddress1']",
+                        ""
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "2528d393-8766-4bab-aa3f-855fd9b57ca0"
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {
+                "List_Workshop_Registrations": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "74965581-56b1-4d24-8464-295fd79d0810"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "List_Workshops": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a728d567-2f8e-4216-96d7-56882a8f1fa0"
+          },
+          "type": "Foreach"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

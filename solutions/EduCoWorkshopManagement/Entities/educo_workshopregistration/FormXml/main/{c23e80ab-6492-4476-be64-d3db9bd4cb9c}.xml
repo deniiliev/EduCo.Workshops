@@ -1,0 +1,137 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{c23e80ab-6492-4476-be64-d3db9bd4cb9c}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form shownavigationbar="true" showImage="false" maxWidth="1920" headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{8847d444-f94d-44fb-a97a-4c68dcb972a4}" IsUserDefined="1" labelid="{fd29698e-345e-48ea-bda3-6cd310dd15f9}">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{e357243b-8647-4c02-a020-cd1203150ef7}" labelid="{b8b6d54d-1957-4065-9937-14a1b0ee9c91}">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{05c7075d-c2cb-4107-a951-8f07477af687}" showlabel="true" locklevel="0" visible="false" labelid="{7880ae5f-e159-4786-9dab-206ab905493a}">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="educo_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="educo_name" uniqueid="{236be16d-191b-4233-6dab-d46e53366956}" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7ec655b5-d857-9081-d29c-d31d971b5465}" showlabel="true" locklevel="0" labelid="{4b479740-7c12-4ac8-8026-a800c7b56445}">
+                        <labels>
+                          <label description="Contact" languagecode="1033" />
+                        </labels>
+                        <control id="educo_contactid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="educo_contactid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a489154d-637c-35dd-89a8-5e9eab4616c8}" showlabel="true" locklevel="0" labelid="{ab944cf0-97e8-4047-8e1e-613aef62a373}">
+                        <labels>
+                          <label description="Workshop" languagecode="1033" />
+                        </labels>
+                        <control id="educo_workshopid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="educo_workshopid" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <Navigation>
+        <NavBar />
+        <NavBarAreas>
+          <NavBarArea Id="Info">
+            <Titles>
+              <Title LCID="1033" Text="Common" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Sales">
+            <Titles>
+              <Title LCID="1033" Text="Sales" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Service">
+            <Titles>
+              <Title LCID="1033" Text="Service" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Marketing">
+            <Titles>
+              <Title LCID="1033" Text="Marketing" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="ProcessCenter">
+            <Titles>
+              <Title LCID="1033" Text="Process Sessions" />
+            </Titles>
+          </NavBarArea>
+        </NavBarAreas>
+      </Navigation>
+      <controlDescriptions />
+      <DisplayConditions Order="1">
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+      </DisplayConditions>
+      <header id="{efe169fa-6056-441f-b119-839c3ee212f2}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{88d0c866-f137-429e-9bd1-213401f98f7f}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{c811e39b-f0f5-4ea4-ac6c-1d35ad6028bd}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{fb7628e2-ffd4-4f9f-aba1-0971a8388348}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{662fdc0b-4f87-49d3-b694-029c4f597bd3}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{eb346a98-3ee9-46f8-a90a-6d672171a7b7}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{86854d30-b1b4-491e-a5f0-0101cead00ac}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{2eea3aed-0745-4375-a542-8dde5c464913}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Workshop Registrations" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

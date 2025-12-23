@@ -1,0 +1,20 @@
+﻿var EduCo = EduCo || {};
+EduCo.Workshop = EduCo.Workshop || {};
+
+EduCo.Workshop.Form = (function () {
+    "use strict";
+
+    const PARTICIPANTS_GRID = "subgrid_participants"; 
+
+    function onLoad(executionContext) {
+        const formContext = executionContext.getFormContext();
+        const grid = formContext.getControl(PARTICIPANTS_GRID);
+        if (!grid) return;
+
+        grid.addOnLoad(function () {
+            formContext.data.refresh(false);
+        });
+    }
+
+    return { onLoad: onLoad };
+})();

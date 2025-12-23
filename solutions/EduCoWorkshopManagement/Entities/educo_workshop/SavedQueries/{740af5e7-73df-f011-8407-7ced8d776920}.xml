@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{740af5e7-73df-f011-8407-7ced8d776920}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="educo_name" select="1" icon="1" preview="1">
+        <row name="result" id="educo_workshopid">
+          <cell name="educo_name" width="200" />
+          <cell name="educo_workshopdate" width="159" />
+          <cell name="educo_currentparticipants" width="153" />
+          <cell name="educo_maxparticipants" width="170" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="educo_workshop">
+          <attribute name="educo_name" />
+          <attribute name="educo_workshopid" />
+          <attribute name="educo_currentparticipants" />
+          <attribute name="educo_workshopdate" />
+          <filter type="and">
+            <condition attribute="educo_workshopdate" operator="next-x-days" value="7" />
+          </filter>
+          <attribute name="educo_maxparticipants" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Nerby Workshops" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Nerby Workshops in the next 7 days" languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

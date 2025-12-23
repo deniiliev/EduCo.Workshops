@@ -1,5 +1,5 @@
-﻿using System;
-using Microsoft.Xrm.Sdk;
+﻿using Microsoft.Xrm.Sdk;
+using System;
 
 namespace EduCo.Workshops.Plugins.Base
 {
@@ -18,7 +18,7 @@ namespace EduCo.Workshops.Plugins.Base
             }
             catch (Exception ex)
             {
-                tracing.Trace("Exception: {0}", ex.ToString());
+                tracing.Trace(ex.ToString());
                 throw;
             }
         }

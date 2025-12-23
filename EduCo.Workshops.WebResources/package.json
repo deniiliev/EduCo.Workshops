@@ -1,0 +1,9 @@
+{
+  "name": "educo-workresources",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node ./tools/build.js",
+    "watch": "node ./tools/watch.js"
+  }
+}

@@ -5,6 +5,31 @@ VisualStudioVersion = 17.8.34511.84
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EduCo.Workshops.Plugins", "EduCo.Workshops.Plugins\EduCo.Workshops.Plugins.csproj", "{F21685A7-4DD5-4354-B4D9-1D8C9333DC6C}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{35CB2ED3-0C0C-4C05-906E-A05C996ACC30}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EduCo.Workshops.WebResources", "EduCo.Workshops.WebResources\EduCo.Workshops.WebResources.csproj", "{46B0EA03-86B2-4175-985C-26258AC50726}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{E613EF40-F872-41F1-8CF7-8269A08846A3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EduCo.Workshops.UnitTests", "EduCo.Workshops.UnitTests\EduCo.Workshops.UnitTests.csproj", "{3EC58E8B-5FB8-419D-8AD8-737DBDA3E4C3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EduCo.Workshops.PluginTests", "EduCo.Workshops.PluginTests\EduCo.Workshops.PluginTests.csproj", "{7AA381D0-097A-4186-8E99-6B97C0E221BE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EduCo.Workshops.IntegrationTests", "EduCo.Workshops.IntegrationTests\EduCo.Workshops.IntegrationTests.csproj", "{A520A6B4-C9CB-4966-9FE1-10AA1F65E9CC}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "solutions", "solutions", "{BCBF46FE-BD03-4F83-BC81-706377D88422}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "EduCoWorkshopManagement", "EduCoWorkshopManagement", "{0CC7C9C0-3A96-489B-B6C6-1A736B5EF483}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EduCo.Workshops.Model", "EduCo.Workshops.Model\EduCo.Workshops.Model.csproj", "{39937815-BC41-4A98-AE12-D0A74B08E65D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "build", "build", "{4DD50441-0425-46AA-BFD9-A180B36111E2}"
+	ProjectSection(SolutionItems) = preProject
+		build\deploy-dev.bat = build\deploy-dev.bat
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "WebResources", "WebResources", "{84527BF1-5EF7-4A9D-AB59-D1F62669CDF0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,9 +40,39 @@ Global
 		{F21685A7-4DD5-4354-B4D9-1D8C9333DC6C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F21685A7-4DD5-4354-B4D9-1D8C9333DC6C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F21685A7-4DD5-4354-B4D9-1D8C9333DC6C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{46B0EA03-86B2-4175-985C-26258AC50726}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{46B0EA03-86B2-4175-985C-26258AC50726}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{46B0EA03-86B2-4175-985C-26258AC50726}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{46B0EA03-86B2-4175-985C-26258AC50726}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3EC58E8B-5FB8-419D-8AD8-737DBDA3E4C3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3EC58E8B-5FB8-419D-8AD8-737DBDA3E4C3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3EC58E8B-5FB8-419D-8AD8-737DBDA3E4C3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3EC58E8B-5FB8-419D-8AD8-737DBDA3E4C3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7AA381D0-097A-4186-8E99-6B97C0E221BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7AA381D0-097A-4186-8E99-6B97C0E221BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7AA381D0-097A-4186-8E99-6B97C0E221BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7AA381D0-097A-4186-8E99-6B97C0E221BE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A520A6B4-C9CB-4966-9FE1-10AA1F65E9CC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A520A6B4-C9CB-4966-9FE1-10AA1F65E9CC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A520A6B4-C9CB-4966-9FE1-10AA1F65E9CC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A520A6B4-C9CB-4966-9FE1-10AA1F65E9CC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{39937815-BC41-4A98-AE12-D0A74B08E65D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{39937815-BC41-4A98-AE12-D0A74B08E65D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{39937815-BC41-4A98-AE12-D0A74B08E65D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{39937815-BC41-4A98-AE12-D0A74B08E65D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{F21685A7-4DD5-4354-B4D9-1D8C9333DC6C} = {35CB2ED3-0C0C-4C05-906E-A05C996ACC30}
+		{46B0EA03-86B2-4175-985C-26258AC50726} = {35CB2ED3-0C0C-4C05-906E-A05C996ACC30}
+		{3EC58E8B-5FB8-419D-8AD8-737DBDA3E4C3} = {E613EF40-F872-41F1-8CF7-8269A08846A3}
+		{7AA381D0-097A-4186-8E99-6B97C0E221BE} = {E613EF40-F872-41F1-8CF7-8269A08846A3}
+		{A520A6B4-C9CB-4966-9FE1-10AA1F65E9CC} = {E613EF40-F872-41F1-8CF7-8269A08846A3}
+		{0CC7C9C0-3A96-489B-B6C6-1A736B5EF483} = {BCBF46FE-BD03-4F83-BC81-706377D88422}
+		{39937815-BC41-4A98-AE12-D0A74B08E65D} = {35CB2ED3-0C0C-4C05-906E-A05C996ACC30}
+		{84527BF1-5EF7-4A9D-AB59-D1F62669CDF0} = {0CC7C9C0-3A96-489B-B6C6-1A736B5EF483}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {EBDBF903-5BA9-4AA9-934F-A29C56655031}

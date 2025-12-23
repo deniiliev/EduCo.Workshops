@@ -1,0 +1,199 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{e0e8f2d7-74d7-f011-8544-7ced8d776920}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{67606fda-4d23-47ce-a023-69942dc1c70c}" IsUserDefined="1" labelid="{45cf9335-4a0f-49d3-8057-332e7190bd0d}">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="true" showbar="false" IsUserDefined="0" id="{44dee05e-e297-4fd8-b1ed-f2e7c2be21e3}" name="general" columns="11" labelid="{1d8208c6-01d3-43f2-9633-c2e8d272aa5d}">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{5c529076-eb09-4d17-9281-8f80c5aaae5c}" labelid="{33f3d71b-be6b-4fff-baf5-02ece2c98dc8}">
+                        <labels>
+                          <label description="Workshop Name" languagecode="1033" />
+                        </labels>
+                        <control id="educo_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="educo_name" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3fef5b4e-f5f0-41e2-b681-c1e02b8b9b4f}" locklevel="0" colspan="1" rowspan="1" labelid="{1fe3b1e3-5288-4f81-8b15-c17fa13b3547}">
+                        <labels>
+                          <label description="Workshop Date" languagecode="1033" />
+                        </labels>
+                        <control id="educo_workshopdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="educo_workshopdate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f63d4596-03f8-48ce-b83e-a385ce8e8dce}" locklevel="0" colspan="1" rowspan="1" labelid="{3f631fc1-f4e4-4e70-ac5b-bc26ebc054d1}">
+                        <labels>
+                          <label description="Max Participants" languagecode="1033" />
+                        </labels>
+                        <control id="educo_maxparticipants" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="educo_maxparticipants" disabled="false" />
+                      </cell>
+                      <cell locklevel="0" id="{93d86a6a-b345-42ca-9502-a1513d550ee5}" labelid="{f8d8df0a-b094-4044-a035-9b2d57fca2b7}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{483d0212-ab4b-4b27-aecd-a4d0efcb7528}" locklevel="0" colspan="1" rowspan="1" labelid="{304618b6-c59d-455b-a8c2-234e5bde2927}">
+                        <labels>
+                          <label description="Current Participants" languagecode="1033" />
+                        </labels>
+                        <control id="educo_currentparticipants" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="educo_currentparticipants" disabled="true" />
+                      </cell>
+                      <cell locklevel="0" id="{71e02417-1b1b-450e-9160-28d5baf36677}" labelid="{600c3ae3-a030-4b75-8dd8-58e9a2450379}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell locklevel="0" id="{010df8b9-45c6-40cf-9a8f-20c6b7849ca5}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                      <cell locklevel="0" id="{9cef12f0-fac3-4e0c-bc9e-6e684e49bf0e}" rowspan="4" colspan="1" auto="false">
+                        <labels>
+                          <label description="Nerby Workshops" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="Subgrid_NearbyWorkshops" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName />
+                            <TargetEntityType>educo_workshop</TargetEntityType>
+                            <ViewId>{740AF5E7-73DF-F011-8407-7CED8D776920}</ViewId>
+                            <ViewIds>{02A031F5-BE59-4EE9-A2AF-44CF2816A1C3},{740AF5E7-73DF-F011-8407-7CED8D776920}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="participants" id="f9422759-ac40-4c88-8d6d-4f3f0c9d5839" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{38fe949e-3643-4502-99d8-0c213f43a2a5}">
+                  <labels>
+                    <label description="Participants" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell locklevel="0" id="{c28ecafc-8094-4672-9a40-28254c889956}" rowspan="4" colspan="1" auto="false" showlabel="true" labelid="{a39c567d-b34a-400d-867a-d76ba9d2e023}">
+                        <labels>
+                          <label description="Participants" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="subgrid_participants" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                          <parameters>
+                            <RecordsPerPage>10</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <RelationshipName>educo_educo_workshop_educo_workshopregistration</RelationshipName>
+                            <TargetEntityType>educo_workshopregistration</TargetEntityType>
+                            <ViewId>{A3836C48-6118-4D14-8C2A-49FD052300E0}</ViewId>
+                            <ViewIds>{A3836C48-6118-4D14-8C2A-49FD052300E0}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{b436f0d5-0fc6-4978-b042-288c93758f92}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{adbad014-86d3-4641-b774-9c4ef2c0cfe9}" showlabel="false" labelid="{a7950f71-31e9-49e8-9956-a2a690306194}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{1053a9a3-2003-4e31-9dbb-f01cbd222948}" showlabel="false" labelid="{23534ace-3652-4c42-9975-c265bf43bdc3}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{2b37f483-c9b1-4414-bc6d-e57f7a00addf}" showlabel="false" labelid="{08311e63-6e83-49cd-bf97-2d809dc71c5b}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{904e3cf1-4f77-432b-a4d4-c2dc124a796d}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{1cef8787-e7fb-4989-96fb-f162ef7a8133}" showlabel="false" labelid="{28c67f7d-c2d9-4ce3-9a09-404a72d3b3a5}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{de1e92f1-ee21-4e32-a703-c2dfc93df862}" showlabel="false" labelid="{fc084704-cb08-4ebe-9c4b-00152111592e}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{bd7cbacd-4aad-4215-b7be-914387c24891}" showlabel="false" labelid="{4ab6c859-6f38-4a07-afc6-f8ac163ed4d1}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="1" FallbackForm="true">
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+      </DisplayConditions>
+      <controlDescriptions />
+      <formLibraries>
+        <Library name="educo_workshopform" libraryUniqueId="{cf8715d9-422f-4dbe-acea-5ba0106d776d}" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="EduCo.Workshop.onLoad" libraryName="educo_workshopform" handlerUniqueId="{6ddd2a07-6bac-4749-96a0-6b7fc66338b8}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Workshop" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

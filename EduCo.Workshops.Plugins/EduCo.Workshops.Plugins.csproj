@@ -95,10 +95,24 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Base\PluginBase.cs" />
-    <Compile Include="Plugins\NearbyWorkshopsPlugin.cs" />
-    <Compile Include="Plugins\WorkshopParticipantLimitPlugin.cs" />
+    <Compile Include="Abstractions\IRegistrationService.cs" />
+    <Compile Include="Abstractions\IWorkshopCapacityService.cs" />
+    <Compile Include="PluginBase\LocalPluginContext.cs" />
+    <Compile Include="PluginBase\PluginBase.cs" />
+    <Compile Include="Plugins\Registration\RegistrationCreatePostPlugin.cs" />
+    <Compile Include="Plugins\Registration\RegistrationCreatePrePlugin.cs" />
+    <Compile Include="Plugins\Registration\RegistrationDeletePostPlugin.cs" />
+    <Compile Include="Plugins\Registration\RegistrationUpdatePostPlugin.cs" />
+    <Compile Include="Plugins\Registration\RegistrationUpdatePrePlugin.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repositories\RegistrationRepository.cs" />
+    <Compile Include="Repositories\WorkshopRepository.cs" />
+    <Compile Include="Services\RegistrationService.cs" />
+    <Compile Include="Services\WorkshopCapacityService.cs" />
+    <Compile Include="Utilities\Guard.cs" />
+    <Compile Include="Utilities\RetryPolicy.cs" />
+    <Compile Include="Utilities\Schema.cs" />
+    <Compile Include="Utilities\TracingExtensions.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
@@ -106,10 +120,10 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Core\Repositories\" />
-    <Folder Include="Core\Services\" />
-    <Folder Include="Domain\Models\" />
-    <Folder Include="Infrastructure\" />
+    <ProjectReference Include="..\EduCo.Workshops.Model\EduCo.Workshops.Model.csproj">
+      <Project>{39937815-bc41-4a98-ae12-d0a74b08e65d}</Project>
+      <Name>EduCo.Workshops.Model</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
